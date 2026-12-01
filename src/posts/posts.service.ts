@@ -13,20 +13,10 @@ import type { UpdatePostDto } from "./dto/update-post.dto.js";
 export class PostsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async findAll(): Promise<Post[]> {
-    const start = performance.now();
-
-    const posts = await this.prisma.post.findMany({
+  findAll(): Promise<Post[]> {
+    return this.prisma.post.findMany({
       orderBy: { createdAt: "desc" },
     });
-
-    console.log(
-      `[PostsService] Prisma findAll: ${(performance.now() - start).toFixed(
-        2,
-      )}ms`,
-    );
-
-    return posts;
   }
 
   async findOne(id: string): Promise<Post> {
