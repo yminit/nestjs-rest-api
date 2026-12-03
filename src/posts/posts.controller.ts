@@ -4,6 +4,8 @@ import {
   Controller,
   Delete,
   Get,
+  Query,
+  ValidationPipe,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -12,7 +14,9 @@ import {
 import { PostsService } from "./posts.service.js";
 import { CreatePostDto } from "./dto/create-post.dto.js";
 import { UpdatePostDto } from "./dto/update-post.dto.js";
+import { GetPostsQueryDto } from "./dto/get-posts-query.dto.js";
 import type { Post } from "./interfaces/post.interface.js";
+import type { PaginatedPosts } from "./interfaces/paginated-posts.interface.js";
 
 @ApiTags("Posts")
 @Controller("api/posts")
@@ -21,8 +25,20 @@ export class PostsController {
 
   @ApiOperation({ summary: "게시글 전체 조회" })
   @Get()
-  findAll(): Promise<Post[]> {
-    return this.postService.findAll();
+  findAll(
+    @Query(
+      new ValidationPipe({
+        transform: true,
+        whitelist: true,
+      }),
+    )
+    query: GetPostsQueryDto,
+  ): Promise<Post[] | PaginatedPosts> {
+    if (query.page === undefined) {
+      return this.postService.findAll();
+    }
+
+    return this.postService.findPage(query);
   }
 
   @ApiOperation({ summary: "게시글 상세 조회" })

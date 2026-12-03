@@ -1,12 +1,12 @@
 import type { Post } from "../../generated/prisma/client.js";
 
 export const mockPost: Post = {
-  id: "550e8400-e29b-41d4-a716-446655440000",
+  id: "747186ad-5010-4e00-b588-77d616103e61",
   title: "테스트 게시글",
-  content: "테스트 내용",
+  content: "테스트 게시글 내용입니다.",
   isSeed: false,
-  createdAt: new Date("2026-11-19T00:00:00Z"),
-  updatedAt: new Date("2026-11-19T00:00:00Z"),
+  createdAt: new Date(),
+  updatedAt: new Date(),
 };
 
 export const mockPosts: Post[] = [mockPost];

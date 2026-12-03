@@ -20,12 +20,10 @@ async function bootstrap() {
     .setVersion("1.0.0")
     .build();
 
-  const documentFactory = () =>
-    SwaggerModule.createDocument(app, config);
+  const documentFactory = () => SwaggerModule.createDocument(app, config);
 
   SwaggerModule.setup("", app, documentFactory, {
-    customCssUrl:
-      "https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui.css",
+    customCssUrl: "https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui.css",
     customJs: [
       "https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui-bundle.js",
       "https://unpkg.com/swagger-ui-dist@5.11.0/swagger-ui-standalone-preset.js",

@@ -82,7 +82,7 @@ describe("PostsService", () => {
 
     expect(result).toEqual(updated);
     expect(mockPrisma.post.update).toHaveBeenCalledWith({
-      where: { id: mockPost.id },
+      where: { id: mockPost.id, isSeed: false },
       data: { title: "수정된 제목" },
     });
   });
@@ -95,7 +95,10 @@ describe("PostsService", () => {
 
     expect(result).toEqual(mockPost);
     expect(mockPrisma.post.delete).toHaveBeenCalledWith({
-      where: { id: mockPost.id },
+      where: {
+        id: mockPost.id,
+        isSeed: false,
+      },
     });
   });
 

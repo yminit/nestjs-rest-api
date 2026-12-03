@@ -34,7 +34,7 @@ describe("PostController", () => {
   it("전체 조회", async () => {
     mockService.findAll.mockResolvedValue(mockPosts);
 
-    const result = await controller.findAll();
+    const result = await controller.findAll({});
 
     expect(result).toEqual(mockPosts);
     expect(mockService.findAll).toHaveBeenCalledOnce();
